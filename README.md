@@ -1,0 +1,1 @@
+AutoNotification is an application that allows organizations to send notifications to their clients via email and SMS. It also includes a client registration form for collecting and managing user information.

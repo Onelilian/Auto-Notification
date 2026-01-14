@@ -1,0 +1,1296 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="autonotificationModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerID" />
+          </Key>
+          <Property Name="CustomerID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerInterestID" Type="int" />
+          <Property Name="FirstName" Type="varchar" MaxLength="50" />
+          <Property Name="LastName" Type="varchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar" MaxLength="300" />
+          <Property Name="PhoneNo1" Type="nvarchar" MaxLength="20" />
+          <Property Name="PhoneNo2" Type="nvarchar" MaxLength="20" />
+          <Property Name="Request" Type="nvarchar" MaxLength="1000" />
+          <Property Name="EmailAddress" Type="nvarchar" MaxLength="100" />
+          <Property Name="DateAdded" Type="date" />
+          <Property Name="Year" Type="int" />
+          <Property Name="Month" Type="int" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="50" />
+          <Property Name="MaritalStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="DOB" Type="date" />
+          <Property Name="NextOfKing" Type="nvarchar" MaxLength="50" />
+          <Property Name="HowYouKnowUS" Type="nchar" MaxLength="10" />
+          <Property Name="HowYouUSComment" Type="nchar" MaxLength="10" />
+          <Property Name="FeelWelcome" Type="nvarchar" MaxLength="50" />
+          <Property Name="Reason" Type="nvarchar" MaxLength="200" />
+          <Property Name="AreYouBlessed" Type="nchar" MaxLength="10" />
+          <Property Name="BornAgain" Type="nchar" MaxLength="10" />
+          <Property Name="BaptizedByImmersion" Type="nchar" MaxLength="10" />
+          <Property Name="BecomeMember" Type="nchar" MaxLength="10" />
+          <Property Name="BecomeMemberComment" Type="nvarchar" MaxLength="200" />
+          <Property Name="PrayerRequest" Type="nvarchar" MaxLength="500" />
+          <Property Name="CreatedDate" Type="date" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="StatusChangeDate" Type="date" />
+        </EntityType>
+        <EntityType Name="CustomerInterest">
+          <Key>
+            <PropertyRef Name="CustomerInterestID" />
+          </Key>
+          <Property Name="CustomerInterestID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerDescription" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Department">
+          <Key>
+            <PropertyRef Name="DepartmentId" />
+          </Key>
+          <Property Name="DepartmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DepartmentName" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="EmailSent">
+          <Key>
+            <PropertyRef Name="MessageSentID" />
+          </Key>
+          <Property Name="MessageSentID" Type="int" Nullable="false" />
+          <Property Name="MessageSubject" Type="nvarchar" MaxLength="50" />
+          <Property Name="MessageBody" Type="nvarchar(max)" />
+          <Property Name="SentBy" Type="int" />
+          <Property Name="DateAdded" Type="datetime" />
+          <Property Name="EmailAddress" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Followup">
+          <Key>
+            <PropertyRef Name="FollowupID" />
+          </Key>
+          <Property Name="FollowupID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MessageID" Type="int" />
+          <Property Name="CustomerID" Type="int" />
+          <Property Name="NextAction" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Message">
+          <Key>
+            <PropertyRef Name="MessageID" />
+          </Key>
+          <Property Name="MessageID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MessageDescription" Type="varchar" MaxLength="100" />
+          <Property Name="MessageTypeID" Type="int" />
+          <Property Name="messageDateAdded" Type="nvarchar" MaxLength="50" />
+          <Property Name="PhoneNoList" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="MessageType">
+          <Key>
+            <PropertyRef Name="MessageTypeID" />
+          </Key>
+          <Property Name="MessageTypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MessageTypeDescription" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Report">
+          <Key>
+            <PropertyRef Name="ReportID" />
+          </Key>
+          <Property Name="ReportID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReportDate" Type="date" />
+          <Property Name="ReportType" Type="nchar" MaxLength="10" />
+          <Property Name="DepartmentID" Type="int" />
+          <Property Name="AnyChallenge" Type="nvarchar" MaxLength="50" />
+          <Property Name="ChanllengeDetail" Type="nvarchar" MaxLength="1000" />
+          <Property Name="AnyObservation" Type="nvarchar" MaxLength="50" />
+          <Property Name="ObservationDetail" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Remarks" Type="nvarchar" MaxLength="1000" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReportedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Status" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="ServiceAttendance">
+          <Key>
+            <PropertyRef Name="ServiceAttendanceID" />
+          </Key>
+          <Property Name="ServiceAttendanceID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceDate" Type="date" />
+          <Property Name="ServiceDay" Type="nvarchar" MaxLength="50" />
+          <Property Name="NoOfWomen" Type="int" />
+          <Property Name="NoOfMen" Type="int" />
+          <Property Name="NoYouths" Type="int" />
+          <Property Name="NoChildren" Type="int" />
+          <Property Name="Total" Type="int" />
+          <Property Name="CountedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="date" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Staff">
+          <Key>
+            <PropertyRef Name="StaffID" />
+          </Key>
+          <Property Name="StaffID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="20" />
+          <Property Name="LastName" Type="varchar" MaxLength="20" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" />
+          <Property Name="PhoneNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="StaffCatID" Type="int" />
+        </EntityType>
+        <EntityType Name="StaffCategory">
+          <Key>
+            <PropertyRef Name="StaffCatID" />
+          </Key>
+          <Property Name="StaffCatID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tblAsset">
+          <Key>
+            <PropertyRef Name="AssetID" />
+          </Key>
+          <Property Name="AssetID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AssetName" Type="nvarchar" MaxLength="50" />
+          <Property Name="StaffID" Type="int" />
+          <Property Name="PurchasedDate" Type="date" />
+          <Property Name="AmountPurchased" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DepreciationPercentage" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="LastServiceDate" Type="date" />
+          <Property Name="NextServiceDate" Type="date" />
+          <Property Name="PurchasedBy" Type="int" />
+          <Property Name="ReceiptNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceiptSampleCopy" Type="nvarchar" MaxLength="50" />
+          <Property Name="AssetImage" Type="nvarchar" MaxLength="50" />
+          <Property Name="CurrentValue" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedDate" Type="date" />
+          <Property Name="ModifiedDate" Type="date" />
+          <Property Name="ModifiedBy" Type="int" />
+          <Property Name="Remark" Type="nvarchar" MaxLength="50" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tblServiceRendered">
+          <Key>
+            <PropertyRef Name="ServiceRenderedId" />
+          </Key>
+          <Property Name="ServiceRenderedId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceTypeId" Type="int" />
+          <Property Name="AssetID" Type="int" />
+          <Property Name="StaffID" Type="int" />
+          <Property Name="ServiceTime" Type="nvarchar" MaxLength="50" />
+          <Property Name="ServiceDate" Type="date" />
+          <Property Name="AnyObservation" Type="nvarchar" MaxLength="50" />
+          <Property Name="Observation" Type="nvarchar" MaxLength="50" />
+          <Property Name="SpendMoney" Type="bit" />
+          <Property Name="AmountSpent" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="NextServiceDate" Type="date" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedDate" Type="date" />
+          <Property Name="ModifiedBy" Type="int" />
+          <Property Name="ModifiedDate" Type="date" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="tblServiceType">
+          <Key>
+            <PropertyRef Name="ServiceTypeId" />
+          </Key>
+          <Property Name="ServiceTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceName" Type="nvarchar" MaxLength="100" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedDate" Type="date" />
+          <Property Name="ModifiedDate" Type="date" />
+          <Property Name="ModifiedBy" Type="int" />
+        </EntityType>
+        <EntityType Name="Title">
+          <Key>
+            <PropertyRef Name="projectTitleID" />
+          </Key>
+          <Property Name="projectTitleID" Type="int" Nullable="false" />
+          <Property Name="projectTitlleDescription" Type="nvarchar" MaxLength="500" />
+          <Property Name="MessageTypeID" Type="int" />
+        </EntityType>
+        <EntityType Name="TrashTable">
+          <Key>
+            <PropertyRef Name="TrashId" />
+          </Key>
+          <Property Name="TrashId" Type="int" Nullable="false" />
+          <Property Name="TrashDescription" Type="varchar" MaxLength="100" />
+          <Property Name="SenderPhoneNo" Type="varchar(max)" />
+          <Property Name="TrashDateAdded" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="VIPFollowUp">
+          <Key>
+            <PropertyRef Name="VIPFollowUpID" />
+          </Key>
+          <Property Name="VIPFollowUpID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerID" Type="int" />
+          <Property Name="How" Type="nvarchar" MaxLength="200" />
+          <Property Name="Outcome" Type="nvarchar" MaxLength="500" />
+          <Property Name="NextPlan" Type="nvarchar" MaxLength="200" />
+          <Property Name="FollowUpDate" Type="date" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="FollowedUpBy" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Worker">
+          <Key>
+            <PropertyRef Name="WorkerID" />
+          </Key>
+          <Property Name="WorkerID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="WorkerNumber" Type="nvarchar" MaxLength="8" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="OtherName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Gender" Type="nchar" MaxLength="10" />
+          <Property Name="MaritalStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" />
+          <Property Name="PhoneNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="SpouseName" Type="nvarchar" MaxLength="50" />
+          <Property Name="SpouseMobileNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="RoleID" Type="int" />
+          <Property Name="DOB" Type="date" />
+          <Property Name="CreatedDate" Type="date" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateState" Type="date" />
+          <Property Name="DepartmentId" Type="int" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="WorkerAttendance">
+          <Key>
+            <PropertyRef Name="WorkerAttendanceID" />
+          </Key>
+          <Property Name="WorkerAttendanceID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="WorkerID" Type="int" />
+          <Property Name="ServiceDate" Type="nchar" MaxLength="10" />
+          <Property Name="ServiceDay" Type="nchar" MaxLength="10" />
+          <Property Name="TimeIn" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK__Customer__Custom__3E52440B">
+          <End Role="CustomerInterest" Type="Self.CustomerInterest" Multiplicity="0..1" />
+          <End Role="Customer" Type="Self.Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerInterest">
+              <PropertyRef Name="CustomerInterestID" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="CustomerInterestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Followup__Custom__46E78A0C">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+          <End Role="Followup" Type="Self.Followup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Followup">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Followup__Messag__45F365D3">
+          <End Role="Message" Type="Self.Message" Multiplicity="0..1" />
+          <End Role="Followup" Type="Self.Followup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Message">
+              <PropertyRef Name="MessageID" />
+            </Principal>
+            <Dependent Role="Followup">
+              <PropertyRef Name="MessageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Message__Message__4316F928">
+          <End Role="MessageType" Type="Self.MessageType" Multiplicity="0..1" />
+          <End Role="Message" Type="Self.Message" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageType">
+              <PropertyRef Name="MessageTypeID" />
+            </Principal>
+            <Dependent Role="Message">
+              <PropertyRef Name="MessageTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Staff__StaffCatI__693CA210">
+          <End Role="StaffCategory" Type="Self.StaffCategory" Multiplicity="0..1" />
+          <End Role="Staff" Type="Self.Staff" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StaffCategory">
+              <PropertyRef Name="StaffCatID" />
+            </Principal>
+            <Dependent Role="Staff">
+              <PropertyRef Name="StaffCatID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Report_Department">
+          <End Role="Department" Type="Self.Department" Multiplicity="0..1" />
+          <End Role="Report" Type="Self.Report" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Department">
+              <PropertyRef Name="DepartmentId" />
+            </Principal>
+            <Dependent Role="Report">
+              <PropertyRef Name="DepartmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblAsset_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="tblAsset" Type="Self.tblAsset" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="StaffID" />
+            </Principal>
+            <Dependent Role="tblAsset">
+              <PropertyRef Name="StaffID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblServiceRendered_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="0..1" />
+          <End Role="tblServiceRendered" Type="Self.tblServiceRendered" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="StaffID" />
+            </Principal>
+            <Dependent Role="tblServiceRendered">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblServiceRendered_tblAsset">
+          <End Role="tblAsset" Type="Self.tblAsset" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="tblServiceRendered" Type="Self.tblServiceRendered" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblAsset">
+              <PropertyRef Name="AssetID" />
+            </Principal>
+            <Dependent Role="tblServiceRendered">
+              <PropertyRef Name="AssetID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblServiceRendered_tblServiceType">
+          <End Role="tblServiceType" Type="Self.tblServiceType" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="tblServiceRendered" Type="Self.tblServiceRendered" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblServiceType">
+              <PropertyRef Name="ServiceTypeId" />
+            </Principal>
+            <Dependent Role="tblServiceRendered">
+              <PropertyRef Name="ServiceTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Title_MessageType">
+          <End Role="MessageType" Type="Self.MessageType" Multiplicity="0..1" />
+          <End Role="Title" Type="Self.Title" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageType">
+              <PropertyRef Name="MessageTypeID" />
+            </Principal>
+            <Dependent Role="Title">
+              <PropertyRef Name="MessageTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VIPFollowUp_Customer">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+          <End Role="VIPFollowUp" Type="Self.VIPFollowUp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="VIPFollowUp">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="autonotificationModelStoreContainer">
+          <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerInterest" EntityType="Self.CustomerInterest" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Department" EntityType="Self.Department" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmailSent" EntityType="Self.EmailSent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Followup" EntityType="Self.Followup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Message" EntityType="Self.Message" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MessageType" EntityType="Self.MessageType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Report" EntityType="Self.Report" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceAttendance" EntityType="Self.ServiceAttendance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Staff" EntityType="Self.Staff" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StaffCategory" EntityType="Self.StaffCategory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblAsset" EntityType="Self.tblAsset" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblServiceRendered" EntityType="Self.tblServiceRendered" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblServiceType" EntityType="Self.tblServiceType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Title" EntityType="Self.Title" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TrashTable" EntityType="Self.TrashTable" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VIPFollowUp" EntityType="Self.VIPFollowUp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Worker" EntityType="Self.Worker" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WorkerAttendance" EntityType="Self.WorkerAttendance" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Customer__Custom__3E52440B" Association="Self.FK__Customer__Custom__3E52440B">
+            <End Role="CustomerInterest" EntitySet="CustomerInterest" />
+            <End Role="Customer" EntitySet="Customer" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Followup__Custom__46E78A0C" Association="Self.FK__Followup__Custom__46E78A0C">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="Followup" EntitySet="Followup" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Followup__Messag__45F365D3" Association="Self.FK__Followup__Messag__45F365D3">
+            <End Role="Message" EntitySet="Message" />
+            <End Role="Followup" EntitySet="Followup" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Message__Message__4316F928" Association="Self.FK__Message__Message__4316F928">
+            <End Role="MessageType" EntitySet="MessageType" />
+            <End Role="Message" EntitySet="Message" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Staff__StaffCatI__693CA210" Association="Self.FK__Staff__StaffCatI__693CA210">
+            <End Role="StaffCategory" EntitySet="StaffCategory" />
+            <End Role="Staff" EntitySet="Staff" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Report_Department" Association="Self.FK_Report_Department">
+            <End Role="Department" EntitySet="Department" />
+            <End Role="Report" EntitySet="Report" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblAsset_Staff" Association="Self.FK_tblAsset_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="tblAsset" EntitySet="tblAsset" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblServiceRendered_Staff" Association="Self.FK_tblServiceRendered_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="tblServiceRendered" EntitySet="tblServiceRendered" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblServiceRendered_tblAsset" Association="Self.FK_tblServiceRendered_tblAsset">
+            <End Role="tblAsset" EntitySet="tblAsset" />
+            <End Role="tblServiceRendered" EntitySet="tblServiceRendered" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblServiceRendered_tblServiceType" Association="Self.FK_tblServiceRendered_tblServiceType">
+            <End Role="tblServiceType" EntitySet="tblServiceType" />
+            <End Role="tblServiceRendered" EntitySet="tblServiceRendered" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Title_MessageType" Association="Self.FK_Title_MessageType">
+            <End Role="MessageType" EntitySet="MessageType" />
+            <End Role="Title" EntitySet="Title" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VIPFollowUp_Customer" Association="Self.FK_VIPFollowUp_Customer">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="VIPFollowUp" EntitySet="VIPFollowUp" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="autonotificationModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="autonotificationEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Customers" EntityType="autonotificationModel.Customer" />
+          <EntitySet Name="CustomerInterests" EntityType="autonotificationModel.CustomerInterest" />
+          <EntitySet Name="Departments" EntityType="autonotificationModel.Department" />
+          <EntitySet Name="EmailSents" EntityType="autonotificationModel.EmailSent" />
+          <EntitySet Name="Followups" EntityType="autonotificationModel.Followup" />
+          <EntitySet Name="Messages" EntityType="autonotificationModel.Message" />
+          <EntitySet Name="MessageTypes" EntityType="autonotificationModel.MessageType" />
+          <EntitySet Name="Reports" EntityType="autonotificationModel.Report" />
+          <EntitySet Name="ServiceAttendances" EntityType="autonotificationModel.ServiceAttendance" />
+          <EntitySet Name="Staffs" EntityType="autonotificationModel.Staff" />
+          <EntitySet Name="StaffCategories" EntityType="autonotificationModel.StaffCategory" />
+          <EntitySet Name="Titles" EntityType="autonotificationModel.Title" />
+          <EntitySet Name="TrashTables" EntityType="autonotificationModel.TrashTable" />
+          <EntitySet Name="VIPFollowUps" EntityType="autonotificationModel.VIPFollowUp" />
+          <EntitySet Name="Workers" EntityType="autonotificationModel.Worker" />
+          <AssociationSet Name="FK__Customer__Custom__3E52440B" Association="autonotificationModel.FK__Customer__Custom__3E52440B">
+            <End Role="CustomerInterest" EntitySet="CustomerInterests" />
+            <End Role="Customer" EntitySet="Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Followup__Custom__46E78A0C" Association="autonotificationModel.FK__Followup__Custom__46E78A0C">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="Followup" EntitySet="Followups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VIPFollowUp_Customer" Association="autonotificationModel.FK_VIPFollowUp_Customer">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="VIPFollowUp" EntitySet="VIPFollowUps" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Report_Department" Association="autonotificationModel.FK_Report_Department">
+            <End Role="Department" EntitySet="Departments" />
+            <End Role="Report" EntitySet="Reports" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Followup__Messag__45F365D3" Association="autonotificationModel.FK__Followup__Messag__45F365D3">
+            <End Role="Message" EntitySet="Messages" />
+            <End Role="Followup" EntitySet="Followups" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Message__Message__4316F928" Association="autonotificationModel.FK__Message__Message__4316F928">
+            <End Role="MessageType" EntitySet="MessageTypes" />
+            <End Role="Message" EntitySet="Messages" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Title_MessageType" Association="autonotificationModel.FK_Title_MessageType">
+            <End Role="MessageType" EntitySet="MessageTypes" />
+            <End Role="Title" EntitySet="Titles" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Staff__StaffCatI__693CA210" Association="autonotificationModel.FK__Staff__StaffCatI__693CA210">
+            <End Role="StaffCategory" EntitySet="StaffCategories" />
+            <End Role="Staff" EntitySet="Staffs" />
+          </AssociationSet>
+          <EntitySet Name="WorkerAttendances" EntityType="autonotificationModel.WorkerAttendance" />
+          <EntitySet Name="tblAssets" EntityType="autonotificationModel.tblAsset" />
+          <EntitySet Name="tblServiceRendereds" EntityType="autonotificationModel.tblServiceRendered" />
+          <EntitySet Name="tblServiceTypes" EntityType="autonotificationModel.tblServiceType" />
+          <AssociationSet Name="FK_tblAsset_Staff" Association="autonotificationModel.FK_tblAsset_Staff">
+            <End Role="Staff" EntitySet="Staffs" />
+            <End Role="tblAsset" EntitySet="tblAssets" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblServiceRendered_Staff" Association="autonotificationModel.FK_tblServiceRendered_Staff">
+            <End Role="Staff" EntitySet="Staffs" />
+            <End Role="tblServiceRendered" EntitySet="tblServiceRendereds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblServiceRendered_tblAsset" Association="autonotificationModel.FK_tblServiceRendered_tblAsset">
+            <End Role="tblAsset" EntitySet="tblAssets" />
+            <End Role="tblServiceRendered" EntitySet="tblServiceRendereds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblServiceRendered_tblServiceType" Association="autonotificationModel.FK_tblServiceRendered_tblServiceType">
+            <End Role="tblServiceType" EntitySet="tblServiceTypes" />
+            <End Role="tblServiceRendered" EntitySet="tblServiceRendereds" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerID" />
+          </Key>
+          <Property Name="CustomerID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerInterestID" Type="Int32" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNo1" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNo2" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Request" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="EmailAddress" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DateAdded" Type="DateTime" Precision="0" />
+          <Property Name="Year" Type="Int32" />
+          <Property Name="Month" Type="Int32" />
+          <Property Name="Gender" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MaritalStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DOB" Type="DateTime" Precision="0" />
+          <Property Name="NextOfKing" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HowYouKnowUS" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="HowYouUSComment" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="FeelWelcome" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Reason" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="AreYouBlessed" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="BornAgain" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="BaptizedByImmersion" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="BecomeMember" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="BecomeMemberComment" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PrayerRequest" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="0" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StatusChangeDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="CustomerInterest" Relationship="autonotificationModel.FK__Customer__Custom__3E52440B" FromRole="Customer" ToRole="CustomerInterest" />
+          <NavigationProperty Name="Followups" Relationship="autonotificationModel.FK__Followup__Custom__46E78A0C" FromRole="Customer" ToRole="Followup" />
+          <NavigationProperty Name="VIPFollowUps" Relationship="autonotificationModel.FK_VIPFollowUp_Customer" FromRole="Customer" ToRole="VIPFollowUp" />
+        </EntityType>
+        <EntityType Name="CustomerInterest">
+          <Key>
+            <PropertyRef Name="CustomerInterestID" />
+          </Key>
+          <Property Name="CustomerInterestID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerDescription" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Customers" Relationship="autonotificationModel.FK__Customer__Custom__3E52440B" FromRole="CustomerInterest" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="Department">
+          <Key>
+            <PropertyRef Name="DepartmentId" />
+          </Key>
+          <Property Name="DepartmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DepartmentName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Reports" Relationship="autonotificationModel.FK_Report_Department" FromRole="Department" ToRole="Report" />
+        </EntityType>
+        <EntityType Name="EmailSent">
+          <Key>
+            <PropertyRef Name="MessageSentID" />
+          </Key>
+          <Property Name="MessageSentID" Type="Int32" Nullable="false" />
+          <Property Name="MessageSubject" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MessageBody" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SentBy" Type="Int32" />
+          <Property Name="DateAdded" Type="DateTime" Precision="3" />
+          <Property Name="EmailAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Followup">
+          <Key>
+            <PropertyRef Name="FollowupID" />
+          </Key>
+          <Property Name="FollowupID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MessageID" Type="Int32" />
+          <Property Name="CustomerID" Type="Int32" />
+          <Property Name="NextAction" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Customer" Relationship="autonotificationModel.FK__Followup__Custom__46E78A0C" FromRole="Followup" ToRole="Customer" />
+          <NavigationProperty Name="Message" Relationship="autonotificationModel.FK__Followup__Messag__45F365D3" FromRole="Followup" ToRole="Message" />
+        </EntityType>
+        <EntityType Name="Message">
+          <Key>
+            <PropertyRef Name="MessageID" />
+          </Key>
+          <Property Name="MessageID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MessageDescription" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MessageTypeID" Type="Int32" />
+          <Property Name="messageDateAdded" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNoList" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Followups" Relationship="autonotificationModel.FK__Followup__Messag__45F365D3" FromRole="Message" ToRole="Followup" />
+          <NavigationProperty Name="MessageType" Relationship="autonotificationModel.FK__Message__Message__4316F928" FromRole="Message" ToRole="MessageType" />
+        </EntityType>
+        <EntityType Name="MessageType">
+          <Key>
+            <PropertyRef Name="MessageTypeID" />
+          </Key>
+          <Property Name="MessageTypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MessageTypeDescription" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Messages" Relationship="autonotificationModel.FK__Message__Message__4316F928" FromRole="MessageType" ToRole="Message" />
+          <NavigationProperty Name="Titles" Relationship="autonotificationModel.FK_Title_MessageType" FromRole="MessageType" ToRole="Title" />
+        </EntityType>
+        <EntityType Name="Report">
+          <Key>
+            <PropertyRef Name="ReportID" />
+          </Key>
+          <Property Name="ReportID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReportDate" Type="DateTime" Precision="0" />
+          <Property Name="ReportType" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="DepartmentID" Type="Int32" />
+          <Property Name="AnyChallenge" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ChanllengeDetail" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="AnyObservation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ObservationDetail" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Remarks" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReportedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Department" Relationship="autonotificationModel.FK_Report_Department" FromRole="Report" ToRole="Department" />
+        </EntityType>
+        <EntityType Name="ServiceAttendance">
+          <Key>
+            <PropertyRef Name="ServiceAttendanceID" />
+          </Key>
+          <Property Name="ServiceAttendanceID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceDate" Type="DateTime" Precision="0" />
+          <Property Name="ServiceDay" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NoOfWomen" Type="Int32" />
+          <Property Name="NoOfMen" Type="Int32" />
+          <Property Name="NoYouths" Type="Int32" />
+          <Property Name="NoChildren" Type="Int32" />
+          <Property Name="Total" Type="Int32" />
+          <Property Name="CountedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="0" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Staff">
+          <Key>
+            <PropertyRef Name="StaffID" />
+          </Key>
+          <Property Name="StaffID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="LastName" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="StaffCatID" Type="Int32" />
+          <NavigationProperty Name="StaffCategory" Relationship="autonotificationModel.FK__Staff__StaffCatI__693CA210" FromRole="Staff" ToRole="StaffCategory" />
+          <NavigationProperty Name="tblAssets" Relationship="autonotificationModel.FK_tblAsset_Staff" FromRole="Staff" ToRole="tblAsset" />
+          <NavigationProperty Name="tblServiceRendereds" Relationship="autonotificationModel.FK_tblServiceRendered_Staff" FromRole="Staff" ToRole="tblServiceRendered" />
+        </EntityType>
+        <EntityType Name="StaffCategory">
+          <Key>
+            <PropertyRef Name="StaffCatID" />
+          </Key>
+          <Property Name="StaffCatID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Staffs" Relationship="autonotificationModel.FK__Staff__StaffCatI__693CA210" FromRole="StaffCategory" ToRole="Staff" />
+        </EntityType>
+        <EntityType Name="Title">
+          <Key>
+            <PropertyRef Name="projectTitleID" />
+          </Key>
+          <Property Name="projectTitleID" Type="Int32" Nullable="false" />
+          <Property Name="projectTitlleDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="MessageTypeID" Type="Int32" />
+          <NavigationProperty Name="MessageType" Relationship="autonotificationModel.FK_Title_MessageType" FromRole="Title" ToRole="MessageType" />
+        </EntityType>
+        <EntityType Name="TrashTable">
+          <Key>
+            <PropertyRef Name="TrashId" />
+          </Key>
+          <Property Name="TrashId" Type="Int32" Nullable="false" />
+          <Property Name="TrashDescription" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SenderPhoneNo" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="TrashDateAdded" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="VIPFollowUp">
+          <Key>
+            <PropertyRef Name="VIPFollowUpID" />
+          </Key>
+          <Property Name="VIPFollowUpID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerID" Type="Int32" />
+          <Property Name="How" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Outcome" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="NextPlan" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="FollowUpDate" Type="DateTime" Precision="0" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FollowedUpBy" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Customer" Relationship="autonotificationModel.FK_VIPFollowUp_Customer" FromRole="VIPFollowUp" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="Worker">
+          <Key>
+            <PropertyRef Name="WorkerID" />
+          </Key>
+          <Property Name="WorkerID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WorkerNumber" Type="String" MaxLength="8" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OtherName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="MaritalStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SpouseName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SpouseMobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RoleID" Type="Int32" />
+          <Property Name="DOB" Type="DateTime" Precision="0" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="0" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateState" Type="DateTime" Precision="0" />
+          <Property Name="DepartmentId" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK__Customer__Custom__3E52440B">
+          <End Type="autonotificationModel.CustomerInterest" Role="CustomerInterest" Multiplicity="0..1" />
+          <End Type="autonotificationModel.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerInterest">
+              <PropertyRef Name="CustomerInterestID" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="CustomerInterestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Followup__Custom__46E78A0C">
+          <End Type="autonotificationModel.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="autonotificationModel.Followup" Role="Followup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Followup">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_VIPFollowUp_Customer">
+          <End Type="autonotificationModel.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="autonotificationModel.VIPFollowUp" Role="VIPFollowUp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="VIPFollowUp">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Report_Department">
+          <End Type="autonotificationModel.Department" Role="Department" Multiplicity="0..1" />
+          <End Type="autonotificationModel.Report" Role="Report" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Department">
+              <PropertyRef Name="DepartmentId" />
+            </Principal>
+            <Dependent Role="Report">
+              <PropertyRef Name="DepartmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Followup__Messag__45F365D3">
+          <End Type="autonotificationModel.Message" Role="Message" Multiplicity="0..1" />
+          <End Type="autonotificationModel.Followup" Role="Followup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Message">
+              <PropertyRef Name="MessageID" />
+            </Principal>
+            <Dependent Role="Followup">
+              <PropertyRef Name="MessageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Message__Message__4316F928">
+          <End Type="autonotificationModel.MessageType" Role="MessageType" Multiplicity="0..1" />
+          <End Type="autonotificationModel.Message" Role="Message" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageType">
+              <PropertyRef Name="MessageTypeID" />
+            </Principal>
+            <Dependent Role="Message">
+              <PropertyRef Name="MessageTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Title_MessageType">
+          <End Type="autonotificationModel.MessageType" Role="MessageType" Multiplicity="0..1" />
+          <End Type="autonotificationModel.Title" Role="Title" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MessageType">
+              <PropertyRef Name="MessageTypeID" />
+            </Principal>
+            <Dependent Role="Title">
+              <PropertyRef Name="MessageTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Staff__StaffCatI__693CA210">
+          <End Type="autonotificationModel.StaffCategory" Role="StaffCategory" Multiplicity="0..1" />
+          <End Type="autonotificationModel.Staff" Role="Staff" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StaffCategory">
+              <PropertyRef Name="StaffCatID" />
+            </Principal>
+            <Dependent Role="Staff">
+              <PropertyRef Name="StaffCatID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="WorkerAttendance">
+          <Key>
+            <PropertyRef Name="WorkerAttendanceID" />
+          </Key>
+          <Property Name="WorkerAttendanceID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WorkerID" Type="Int32" />
+          <Property Name="ServiceDate" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="ServiceDay" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="TimeIn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tblAsset">
+          <Key>
+            <PropertyRef Name="AssetID" />
+          </Key>
+          <Property Name="AssetID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AssetName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StaffID" Type="Int32" />
+          <Property Name="PurchasedDate" Type="DateTime" Precision="0" />
+          <Property Name="AmountPurchased" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DepreciationPercentage" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="LastServiceDate" Type="DateTime" Precision="0" />
+          <Property Name="NextServiceDate" Type="DateTime" Precision="0" />
+          <Property Name="PurchasedBy" Type="Int32" />
+          <Property Name="ReceiptNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceiptSampleCopy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AssetImage" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CurrentValue" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="0" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="0" />
+          <Property Name="ModifiedBy" Type="Int32" />
+          <Property Name="Remark" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Staff" Relationship="autonotificationModel.FK_tblAsset_Staff" FromRole="tblAsset" ToRole="Staff" />
+          <NavigationProperty Name="tblServiceRendereds" Relationship="autonotificationModel.FK_tblServiceRendered_tblAsset" FromRole="tblAsset" ToRole="tblServiceRendered" />
+        </EntityType>
+        <EntityType Name="tblServiceRendered">
+          <Key>
+            <PropertyRef Name="ServiceRenderedId" />
+          </Key>
+          <Property Name="ServiceRenderedId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceTypeId" Type="Int32" />
+          <Property Name="AssetID" Type="Int32" />
+          <Property Name="StaffID" Type="Int32" />
+          <Property Name="ServiceTime" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ServiceDate" Type="DateTime" Precision="0" />
+          <Property Name="AnyObservation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Observation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SpendMoney" Type="Boolean" />
+          <Property Name="AmountSpent" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="NextServiceDate" Type="DateTime" Precision="0" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="0" />
+          <Property Name="ModifiedBy" Type="Int32" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="0" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Staff" Relationship="autonotificationModel.FK_tblServiceRendered_Staff" FromRole="tblServiceRendered" ToRole="Staff" />
+          <NavigationProperty Name="tblAsset" Relationship="autonotificationModel.FK_tblServiceRendered_tblAsset" FromRole="tblServiceRendered" ToRole="tblAsset" />
+          <NavigationProperty Name="tblServiceType" Relationship="autonotificationModel.FK_tblServiceRendered_tblServiceType" FromRole="tblServiceRendered" ToRole="tblServiceType" />
+        </EntityType>
+        <EntityType Name="tblServiceType">
+          <Key>
+            <PropertyRef Name="ServiceTypeId" />
+          </Key>
+          <Property Name="ServiceTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="0" />
+          <Property Name="ModifiedDate" Type="DateTime" Precision="0" />
+          <Property Name="ModifiedBy" Type="Int32" />
+          <NavigationProperty Name="tblServiceRendereds" Relationship="autonotificationModel.FK_tblServiceRendered_tblServiceType" FromRole="tblServiceType" ToRole="tblServiceRendered" />
+        </EntityType>
+        <Association Name="FK_tblAsset_Staff">
+          <End Type="autonotificationModel.Staff" Role="Staff" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="autonotificationModel.tblAsset" Role="tblAsset" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="StaffID" />
+            </Principal>
+            <Dependent Role="tblAsset">
+              <PropertyRef Name="StaffID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblServiceRendered_Staff">
+          <End Type="autonotificationModel.Staff" Role="Staff" Multiplicity="0..1" />
+          <End Type="autonotificationModel.tblServiceRendered" Role="tblServiceRendered" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="StaffID" />
+            </Principal>
+            <Dependent Role="tblServiceRendered">
+              <PropertyRef Name="CreatedBy" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblServiceRendered_tblAsset">
+          <End Type="autonotificationModel.tblAsset" Role="tblAsset" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="autonotificationModel.tblServiceRendered" Role="tblServiceRendered" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblAsset">
+              <PropertyRef Name="AssetID" />
+            </Principal>
+            <Dependent Role="tblServiceRendered">
+              <PropertyRef Name="AssetID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblServiceRendered_tblServiceType">
+          <End Type="autonotificationModel.tblServiceType" Role="tblServiceType" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="autonotificationModel.tblServiceRendered" Role="tblServiceRendered" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblServiceType">
+              <PropertyRef Name="ServiceTypeId" />
+            </Principal>
+            <Dependent Role="tblServiceRendered">
+              <PropertyRef Name="ServiceTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="autonotificationModelStoreContainer" CdmEntityContainer="autonotificationEntities">
+          <EntitySetMapping Name="Customers">
+            <EntityTypeMapping TypeName="autonotificationModel.Customer">
+              <MappingFragment StoreEntitySet="Customer">
+                <ScalarProperty Name="StatusChangeDate" ColumnName="StatusChangeDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="PrayerRequest" ColumnName="PrayerRequest" />
+                <ScalarProperty Name="BecomeMemberComment" ColumnName="BecomeMemberComment" />
+                <ScalarProperty Name="BecomeMember" ColumnName="BecomeMember" />
+                <ScalarProperty Name="BaptizedByImmersion" ColumnName="BaptizedByImmersion" />
+                <ScalarProperty Name="BornAgain" ColumnName="BornAgain" />
+                <ScalarProperty Name="AreYouBlessed" ColumnName="AreYouBlessed" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="FeelWelcome" ColumnName="FeelWelcome" />
+                <ScalarProperty Name="HowYouUSComment" ColumnName="HowYouUSComment" />
+                <ScalarProperty Name="HowYouKnowUS" ColumnName="HowYouKnowUS" />
+                <ScalarProperty Name="NextOfKing" ColumnName="NextOfKing" />
+                <ScalarProperty Name="DOB" ColumnName="DOB" />
+                <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Month" ColumnName="Month" />
+                <ScalarProperty Name="Year" ColumnName="Year" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="EmailAddress" ColumnName="EmailAddress" />
+                <ScalarProperty Name="Request" ColumnName="Request" />
+                <ScalarProperty Name="PhoneNo2" ColumnName="PhoneNo2" />
+                <ScalarProperty Name="PhoneNo1" ColumnName="PhoneNo1" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="CustomerInterestID" ColumnName="CustomerInterestID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerInterests">
+            <EntityTypeMapping TypeName="autonotificationModel.CustomerInterest">
+              <MappingFragment StoreEntitySet="CustomerInterest">
+                <ScalarProperty Name="CustomerDescription" ColumnName="CustomerDescription" />
+                <ScalarProperty Name="CustomerInterestID" ColumnName="CustomerInterestID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Departments">
+            <EntityTypeMapping TypeName="autonotificationModel.Department">
+              <MappingFragment StoreEntitySet="Department">
+                <ScalarProperty Name="DepartmentName" ColumnName="DepartmentName" />
+                <ScalarProperty Name="DepartmentId" ColumnName="DepartmentId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmailSents">
+            <EntityTypeMapping TypeName="autonotificationModel.EmailSent">
+              <MappingFragment StoreEntitySet="EmailSent">
+                <ScalarProperty Name="EmailAddress" ColumnName="EmailAddress" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="SentBy" ColumnName="SentBy" />
+                <ScalarProperty Name="MessageBody" ColumnName="MessageBody" />
+                <ScalarProperty Name="MessageSubject" ColumnName="MessageSubject" />
+                <ScalarProperty Name="MessageSentID" ColumnName="MessageSentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Followups">
+            <EntityTypeMapping TypeName="autonotificationModel.Followup">
+              <MappingFragment StoreEntitySet="Followup">
+                <ScalarProperty Name="NextAction" ColumnName="NextAction" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="MessageID" ColumnName="MessageID" />
+                <ScalarProperty Name="FollowupID" ColumnName="FollowupID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Messages">
+            <EntityTypeMapping TypeName="autonotificationModel.Message">
+              <MappingFragment StoreEntitySet="Message">
+                <ScalarProperty Name="PhoneNoList" ColumnName="PhoneNoList" />
+                <ScalarProperty Name="messageDateAdded" ColumnName="messageDateAdded" />
+                <ScalarProperty Name="MessageTypeID" ColumnName="MessageTypeID" />
+                <ScalarProperty Name="MessageDescription" ColumnName="MessageDescription" />
+                <ScalarProperty Name="MessageID" ColumnName="MessageID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MessageTypes">
+            <EntityTypeMapping TypeName="autonotificationModel.MessageType">
+              <MappingFragment StoreEntitySet="MessageType">
+                <ScalarProperty Name="MessageTypeDescription" ColumnName="MessageTypeDescription" />
+                <ScalarProperty Name="MessageTypeID" ColumnName="MessageTypeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Reports">
+            <EntityTypeMapping TypeName="autonotificationModel.Report">
+              <MappingFragment StoreEntitySet="Report">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ReportedBy" ColumnName="ReportedBy" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="ObservationDetail" ColumnName="ObservationDetail" />
+                <ScalarProperty Name="AnyObservation" ColumnName="AnyObservation" />
+                <ScalarProperty Name="ChanllengeDetail" ColumnName="ChanllengeDetail" />
+                <ScalarProperty Name="AnyChallenge" ColumnName="AnyChallenge" />
+                <ScalarProperty Name="DepartmentID" ColumnName="DepartmentID" />
+                <ScalarProperty Name="ReportType" ColumnName="ReportType" />
+                <ScalarProperty Name="ReportDate" ColumnName="ReportDate" />
+                <ScalarProperty Name="ReportID" ColumnName="ReportID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceAttendances">
+            <EntityTypeMapping TypeName="autonotificationModel.ServiceAttendance">
+              <MappingFragment StoreEntitySet="ServiceAttendance">
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CountedBy" ColumnName="CountedBy" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="NoChildren" ColumnName="NoChildren" />
+                <ScalarProperty Name="NoYouths" ColumnName="NoYouths" />
+                <ScalarProperty Name="NoOfMen" ColumnName="NoOfMen" />
+                <ScalarProperty Name="NoOfWomen" ColumnName="NoOfWomen" />
+                <ScalarProperty Name="ServiceDay" ColumnName="ServiceDay" />
+                <ScalarProperty Name="ServiceDate" ColumnName="ServiceDate" />
+                <ScalarProperty Name="ServiceAttendanceID" ColumnName="ServiceAttendanceID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Staffs">
+            <EntityTypeMapping TypeName="autonotificationModel.Staff">
+              <MappingFragment StoreEntitySet="Staff">
+                <ScalarProperty Name="StaffCatID" ColumnName="StaffCatID" />
+                <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="StaffID" ColumnName="StaffID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StaffCategories">
+            <EntityTypeMapping TypeName="autonotificationModel.StaffCategory">
+              <MappingFragment StoreEntitySet="StaffCategory">
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="StaffCatID" ColumnName="StaffCatID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Titles">
+            <EntityTypeMapping TypeName="autonotificationModel.Title">
+              <MappingFragment StoreEntitySet="Title">
+                <ScalarProperty Name="MessageTypeID" ColumnName="MessageTypeID" />
+                <ScalarProperty Name="projectTitlleDescription" ColumnName="projectTitlleDescription" />
+                <ScalarProperty Name="projectTitleID" ColumnName="projectTitleID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TrashTables">
+            <EntityTypeMapping TypeName="autonotificationModel.TrashTable">
+              <MappingFragment StoreEntitySet="TrashTable">
+                <ScalarProperty Name="TrashDateAdded" ColumnName="TrashDateAdded" />
+                <ScalarProperty Name="SenderPhoneNo" ColumnName="SenderPhoneNo" />
+                <ScalarProperty Name="TrashDescription" ColumnName="TrashDescription" />
+                <ScalarProperty Name="TrashId" ColumnName="TrashId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VIPFollowUps">
+            <EntityTypeMapping TypeName="autonotificationModel.VIPFollowUp">
+              <MappingFragment StoreEntitySet="VIPFollowUp">
+                <ScalarProperty Name="FollowedUpBy" ColumnName="FollowedUpBy" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="FollowUpDate" ColumnName="FollowUpDate" />
+                <ScalarProperty Name="NextPlan" ColumnName="NextPlan" />
+                <ScalarProperty Name="Outcome" ColumnName="Outcome" />
+                <ScalarProperty Name="How" ColumnName="How" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="VIPFollowUpID" ColumnName="VIPFollowUpID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Workers">
+            <EntityTypeMapping TypeName="autonotificationModel.Worker">
+              <MappingFragment StoreEntitySet="Worker">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="DepartmentId" ColumnName="DepartmentId" />
+                <ScalarProperty Name="DateState" ColumnName="DateState" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="DOB" ColumnName="DOB" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="SpouseMobileNo" ColumnName="SpouseMobileNo" />
+                <ScalarProperty Name="SpouseName" ColumnName="SpouseName" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="OtherName" ColumnName="OtherName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="WorkerNumber" ColumnName="WorkerNumber" />
+                <ScalarProperty Name="WorkerID" ColumnName="WorkerID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WorkerAttendances">
+            <EntityTypeMapping TypeName="autonotificationModel.WorkerAttendance">
+              <MappingFragment StoreEntitySet="WorkerAttendance">
+                <ScalarProperty Name="TimeIn" ColumnName="TimeIn" />
+                <ScalarProperty Name="ServiceDay" ColumnName="ServiceDay" />
+                <ScalarProperty Name="ServiceDate" ColumnName="ServiceDate" />
+                <ScalarProperty Name="WorkerID" ColumnName="WorkerID" />
+                <ScalarProperty Name="WorkerAttendanceID" ColumnName="WorkerAttendanceID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblAssets">
+            <EntityTypeMapping TypeName="autonotificationModel.tblAsset">
+              <MappingFragment StoreEntitySet="tblAsset">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CurrentValue" ColumnName="CurrentValue" />
+                <ScalarProperty Name="AssetImage" ColumnName="AssetImage" />
+                <ScalarProperty Name="ReceiptSampleCopy" ColumnName="ReceiptSampleCopy" />
+                <ScalarProperty Name="ReceiptNumber" ColumnName="ReceiptNumber" />
+                <ScalarProperty Name="PurchasedBy" ColumnName="PurchasedBy" />
+                <ScalarProperty Name="NextServiceDate" ColumnName="NextServiceDate" />
+                <ScalarProperty Name="LastServiceDate" ColumnName="LastServiceDate" />
+                <ScalarProperty Name="DepreciationPercentage" ColumnName="DepreciationPercentage" />
+                <ScalarProperty Name="AmountPurchased" ColumnName="AmountPurchased" />
+                <ScalarProperty Name="PurchasedDate" ColumnName="PurchasedDate" />
+                <ScalarProperty Name="StaffID" ColumnName="StaffID" />
+                <ScalarProperty Name="AssetName" ColumnName="AssetName" />
+                <ScalarProperty Name="AssetID" ColumnName="AssetID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblServiceRendereds">
+            <EntityTypeMapping TypeName="autonotificationModel.tblServiceRendered">
+              <MappingFragment StoreEntitySet="tblServiceRendered">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="NextServiceDate" ColumnName="NextServiceDate" />
+                <ScalarProperty Name="AmountSpent" ColumnName="AmountSpent" />
+                <ScalarProperty Name="SpendMoney" ColumnName="SpendMoney" />
+                <ScalarProperty Name="Observation" ColumnName="Observation" />
+                <ScalarProperty Name="AnyObservation" ColumnName="AnyObservation" />
+                <ScalarProperty Name="ServiceDate" ColumnName="ServiceDate" />
+                <ScalarProperty Name="ServiceTime" ColumnName="ServiceTime" />
+                <ScalarProperty Name="StaffID" ColumnName="StaffID" />
+                <ScalarProperty Name="AssetID" ColumnName="AssetID" />
+                <ScalarProperty Name="ServiceTypeId" ColumnName="ServiceTypeId" />
+                <ScalarProperty Name="ServiceRenderedId" ColumnName="ServiceRenderedId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblServiceTypes">
+            <EntityTypeMapping TypeName="autonotificationModel.tblServiceType">
+              <MappingFragment StoreEntitySet="tblServiceType">
+                <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+                <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="ServiceTypeId" ColumnName="ServiceTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

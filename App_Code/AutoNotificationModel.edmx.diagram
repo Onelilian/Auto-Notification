@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="19179bc602464d469d557ad4d449b867" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="autonotificationModel.Customer" Width="1.5" PointX="3" PointY="1.25" />
+        <EntityTypeShape EntityType="autonotificationModel.CustomerInterest" Width="1.5" PointX="0.75" PointY="4.125" />
+        <EntityTypeShape EntityType="autonotificationModel.Department" Width="1.5" PointX="7.75" PointY="6" />
+        <EntityTypeShape EntityType="autonotificationModel.EmailSent" Width="1.5" PointX="7.75" PointY="9.75" />
+        <EntityTypeShape EntityType="autonotificationModel.Followup" Width="1.5" PointX="5.25" PointY="2.75" />
+        <EntityTypeShape EntityType="autonotificationModel.Message" Width="1.5" PointX="3" PointY="9.75" />
+        <EntityTypeShape EntityType="autonotificationModel.MessageType" Width="1.5" PointX="0.75" PointY="10" />
+        <EntityTypeShape EntityType="autonotificationModel.Report" Width="1.5" PointX="10" PointY="5" />
+        <EntityTypeShape EntityType="autonotificationModel.ServiceAttendance" Width="1.5" PointX="9.75" PointY="9.75" />
+        <EntityTypeShape EntityType="autonotificationModel.Staff" Width="1.5" PointX="10" PointY="1" />
+        <EntityTypeShape EntityType="autonotificationModel.StaffCategory" Width="1.5" PointX="7.75" PointY="1.5" />
+        <EntityTypeShape EntityType="autonotificationModel.Title" Width="1.5" PointX="3" PointY="13" />
+        <EntityTypeShape EntityType="autonotificationModel.TrashTable" Width="1.5" PointX="11.75" PointY="9.75" />
+        <EntityTypeShape EntityType="autonotificationModel.VIPFollowUp" Width="1.5" PointX="5.25" PointY="6.375" />
+        <EntityTypeShape EntityType="autonotificationModel.Worker" Width="1.5" PointX="12.75" PointY="0.75" />
+        <AssociationConnector Association="autonotificationModel.FK__Customer__Custom__3E52440B" />
+        <AssociationConnector Association="autonotificationModel.FK__Followup__Custom__46E78A0C" />
+        <AssociationConnector Association="autonotificationModel.FK_VIPFollowUp_Customer" />
+        <AssociationConnector Association="autonotificationModel.FK_Report_Department" />
+        <AssociationConnector Association="autonotificationModel.FK__Followup__Messag__45F365D3" />
+        <AssociationConnector Association="autonotificationModel.FK__Message__Message__4316F928" />
+        <AssociationConnector Association="autonotificationModel.FK_Title_MessageType" />
+        <AssociationConnector Association="autonotificationModel.FK__Staff__StaffCatI__693CA210" />
+        <EntityTypeShape EntityType="autonotificationModel.WorkerAttendance" Width="1.5" PointX="5.375" PointY="12.75" />
+        <EntityTypeShape EntityType="autonotificationModel.tblAsset" Width="1.5" PointX="12.25" PointY="12.375" />
+        <EntityTypeShape EntityType="autonotificationModel.tblServiceRendered" Width="1.5" PointX="14.5" PointY="6.875" />
+        <EntityTypeShape EntityType="autonotificationModel.tblServiceType" Width="1.5" PointX="12.25" PointY="6" />
+        <AssociationConnector Association="autonotificationModel.FK_tblAsset_Staff" />
+        <AssociationConnector Association="autonotificationModel.FK_tblServiceRendered_Staff" />
+        <AssociationConnector Association="autonotificationModel.FK_tblServiceRendered_tblAsset" />
+        <AssociationConnector Association="autonotificationModel.FK_tblServiceRendered_tblServiceType" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
